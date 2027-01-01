@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="berry">{% include drip-1.html fill="#fff3d9" %}
+<div class="pad headline"><a class="btn" href="/#writing">All writing</a>
+<h1 class="title">{{ page.title | escape }}</h1>
+<p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></p></div></div>
+{% include drip-2.html fill="#ffb9d2" %}
+<div class="pad room"><article class="prose">
+{{ content }}
+{% include love.html key=page.slug name=page.title big=true %}
+</article></div>

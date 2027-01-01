@@ -1,0 +1,72 @@
+---
+layout: default
+permalink: /post/
+title: New post
+posting: true
+sitemap: false
+tone: berry
+---
+{% include drip-1.html fill="#fff3d9" %}
+<div class="pad room" id="app" data-repo="{{ site.github_repo }}" data-branch="{{ site.github_branch }}">
+<h1 class="title" id="heading">New post.</h1>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<div role="status" aria-live="polite" id="status"></div>
+
+<section id="setup" class="stack narrow" hidden>
+<p class="lead" id="setup-why">This page is for Cynthia. It needs her private key before it can post.</p>
+<div class="stack" id="install" hidden>
+<p>First, put this page on your home screen. Your key is kept inside that app, so add it there and not here.</p>
+<ol class="steps"><li>In Safari, tap the <b>Share</b> button.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>cykreng</b> from your home screen. It brings you back to these steps.</li></ol>
+<p><button type="button" class="plain" id="skip-install">Use this browser instead</button></p>
+</div>
+<div class="stack" id="key-steps">
+<ol class="steps">
+<li>Open GitHub's key page and sign in. The name, the end date and the permission are filled in for you.<br><a class="btn" id="make-key" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Blog+posting&amp;description=Posts+photos+to+cykreng.com&amp;target_name=cykreng&amp;expires_in=365&amp;contents=write">Open the key page</a></li>
+<li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>cykreng.github.io</b>.</li>
+<li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>.</li>
+<li>Tap <b>Generate token</b>, then copy the long code that starts with <b>github_pat_</b>.</li>
+<li>Come back here and paste it below.</li>
+</ol>
+<form id="key-form" class="stack" novalidate>
+<div class="field"><label for="key">Your key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<p class="note" id="key-error" role="alert" hidden></p>
+<div><button class="btn main" id="key-save" type="submit">Save key</button></div>
+<p class="small">The key stays on this device and is sent only to GitHub. Never share it or paste it anywhere else.</p>
+</form>
+</div>
+</section>
+
+<form id="form" novalidate hidden>
+<div class="two">
+<div class="stack">
+<div class="stack" id="with-photos" hidden>
+<div class="preview"><img id="preview" alt="Preview of your photo in its shape"></div>
+<div class="field"><label for="focus">Slide to reframe the photo</label><input id="focus" type="range" min="0" max="100" value="50"></div>
+<div><p class="label">Shape</p><div class="shapes" id="shapes"></div></div>
+<div><p class="label" id="thumbs-label">1 photo</p><div class="thumbs" id="thumbs"></div></div>
+</div>
+<div class="pick" id="pick"><b id="pick-label">Add photos</b><span id="pick-hint">Take a picture or pick from your library</span><input id="files" type="file" accept="image/*" multiple aria-label="Add photos"></div>
+</div>
+<div class="stack">
+<div class="field"><label for="text">What is it?</label><textarea id="text" rows="4" placeholder="A line or two"></textarea></div>
+<div class="field"><label for="place">Place or restaurant (optional)</label><input id="place" type="text" autocomplete="off"></div>
+<div class="field"><label for="city">City</label><div class="row"><input id="city" type="text" autocomplete="off"><button type="button" class="btn" id="locate">Use my location</button></div><p class="small" id="locate-note">Looks up the city and place with OpenStreetMap. Your exact spot never goes on your site.</p></div>
+<div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+<p class="note" id="error" role="alert" hidden></p>
+<div class="row"><button class="btn main" id="submit" type="submit">Post it</button><a class="btn" id="cancel" href="/">Cancel</a></div>
+<p><button type="button" class="plain" id="forget">Remove my key from this device</button></p>
+</div>
+</div>
+</form>
+
+<section id="remove" class="stack narrow" hidden>
+<p class="lead" id="remove-text"></p>
+<p class="note" id="remove-error" role="alert" hidden></p>
+<div class="row"><button type="button" class="btn main" id="remove-yes">Yes, delete it</button><a class="btn" id="remove-no" href="/">Keep it</a></div>
+</section>
+
+<section id="done" class="stack narrow" hidden>
+<p class="lead" id="done-text"></p>
+<div class="row"><a class="btn main" id="done-see" href="/" hidden>See it on your site</a><a class="btn" href="/post/">New post</a></div>
+</section>
+</div>

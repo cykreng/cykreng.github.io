@@ -1,7 +1,29 @@
 ---
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: home
-author_profile: true
+layout: default
 ---
+<div class="tomato">{% include drip-1.html fill="#fff3d9" %}
+<h1 class="hero pad">Where food<br>meets tech.</h1>
+<section id="photos" class="grid pad" aria-label="Photos">
+{% assign photos = site.photos | sort: "order" | reverse %}{% for p in photos %}{% assign id = p.url | remove_first: "/photos/" | remove: "/" %}<article data-id="{{ id }}" data-rev="{{ p.rev }}">
+<a href="{{ p.url }}" aria-label="Open {{ p.title | escape }}"><img class="s-{{ p.shape | escape }}" src="{{ p.photos[0] | replace: '.jpg', '-s.jpg' }}" alt="{{ p.alt | escape }}" style="object-position: {{ p.focus | plus: 0 }}% {{ p.focus | plus: 0 }}%"{% if forloop.index > 4 %} loading="lazy"{% endif %}></a>
+<h2>{{ p.title | escape }}</h2>
+<p class="meta">{% if p.place != "" and p.city != p.place %}{{ p.city | escape }}, {% endif %}{{ p.date | date: "%b %-d, %Y" }}{% if p.photos.size > 1 %} · {{ p.photos.size }} photos{% endif %}</p>
+{% if p.text != "" %}<p class="words">{{ p.text | escape | newline_to_br }}</p>{% endif %}
+{% include love.html key=id name=p.title %}
+</article>
+{% endfor %}</section>
+</div>
+<section id="writing" class="berry">{% include drip-4.html fill="#ff5a38" %}
+<div class="pad room">
+<h2 class="big-title">Writing.</h2>
+<ul class="list">{% for a in site.posts %}<li><a href="{{ a.url }}"><span>{{ a.title | escape }}</span><time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: "%b %Y" }}</time></a></li>
+{% endfor %}</ul>
+</div></section>
+<section id="about" class="vanilla">{% include drip-2.html fill="#ffb9d2" %}
+<div class="pad room about">
+<img class="s-melt" src="/assets/images/avatar.jpg" alt="Cynthia smiling on a stone bench in front of patterned tiles" loading="lazy">
+<div><h2 class="big-title">Bienvenidos.</h2>
+<p>I'm Cynthia, a Taiwanese girl who spent 10 years across Michigan, Texas and California, two in Barcelona, and is now off to another new destination. I love ice cream, hikes with waterfalls, puzzles, and any activity that makes my heart race.</p>
+<p>I believe food is the universal language shared across all countries and cultures. My latest iteration of that is Producycle.</p>
+<p class="links"><a href="/about/">More about me</a><a href="mailto:cynthia@producycle.com">Email</a><a href="https://twitter.com/cynthiakreng">Twitter</a><a href="https://github.com/cykreng">GitHub</a><a href="https://producycle.com">Producycle</a></p>
+</div></div></section>

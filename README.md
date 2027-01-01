@@ -1,27 +1,23 @@
-# Minimal Mistakes remote theme starter
+# cykreng.com
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+Cynthia's blog, built by GitHub Pages with Jekyll. There is no theme and nothing to install to post.
 
-Contains basic configuration to get you a site with:
+- **Photo posts** are made at [cykreng.com/post](https://cykreng.com/post/). Each one is a small file in `_photos/` with its pictures in `assets/photos/`.
+- **Longer writing** is a Markdown file in `_posts/`, named `2025-03-28-some-title.md`.
+- **Pages** such as About are in `_pages/`. The homepage is `index.html`.
+- **The look** is in `assets/site.css`.
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+The posting page needs a GitHub fine-grained token for this repository only, with Contents set to Read and write.
+It is stored on the device that posts and must never be added to this repository.
+To stop a lost or old phone from posting, delete its token at
+[github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens).
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+Hearts are counted by [Abacus](https://abacus.jasoncameron.dev), a free public counter. Places are looked up with
+[OpenStreetMap](https://www.openstreetmap.org/copyright). The font is Inter Tight, under the licence in `assets/fonts/OFL.txt`.
 
----
+## Preview on a computer
 
-## Troubleshooting
-
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
-
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+```
+bundle install
+bundle exec jekyll serve
+```

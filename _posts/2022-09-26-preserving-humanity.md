@@ -9,7 +9,7 @@ tags:
 
 This past Friday was the first day of real classes. For these classes, we have a team of 9 people, all different nationalities :)
 
-![image](../../assets/images/team-img.JPG)
+![Nine teammates in front of a fountain](/assets/images/team-img.JPG)
 
 
 Before that we spent a lot of time going through interviewing skills, how to look for the next job you want, how to create a list of companies, etc. We also spent a decent amount of time going through communication classes - where we had to either deliver live or record a speech everyday for a total of 8 speeches.
@@ -20,6 +20,6 @@ There are many people in the MBA program passionate about sustainability. From s
 
 On a more light-hearted side - I got to play [padel](https://en.wikipedia.org/wiki/Padel_(sport)) for thr first time this past weekend. This is a sport that is very similar to tennis, but with a smaller court and with rules that also allows the use of walls. 
 
-![image](../../assets/images/Padel.JPG)
+![Four friends with padel rackets on a court](/assets/images/Padel.JPG)
 
 Until next week :)

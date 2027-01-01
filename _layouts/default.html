@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.posting %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://nominatim.openstreetmap.org; img-src 'self' data: blob: https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+{% else %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+{% endif %}{% assign heading = page.title | default: site.title %}{% if page.collection == "photos" %}{% assign about = page.text %}{% elsif page.collection == "posts" %}{% assign about = page.excerpt | strip_html | normalize_whitespace | truncate: 180 %}{% else %}{% assign about = site.description %}{% endif %}<title>{{ heading | escape }}{% if page.title %} | {{ site.title | escape }}{% endif %}</title>
+<meta name="description" content="{{ about | escape }}">
+<meta property="og:title" content="{{ heading | escape }}">
+<meta property="og:description" content="{{ about | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:image" content="{% if page.photos %}{{ page.photos[0] | absolute_url }}{% else %}{{ '/assets/icons/icon-512.png' | absolute_url }}{% endif %}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="cykreng">
+<meta name="theme-color" content="#fff3d9">
+<link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+{% if page.posting %}<script src="/assets/post.js" defer></script>
+{% endif %}</head>
+<body class="{{ page.tone | default: layout.tone | default: 'vanilla' }}">
+<header class="top pad">
+<nav aria-label="Main"><a href="/#photos">Photos</a><a href="/#writing">Writing</a><a href="/#about">About</a><a class="own pill" href="/post/">New post</a></nav>
+</header>
+<main>
+{{ content }}
+</main>
+</body>
+</html>
