@@ -1,0 +1,1 @@
+{% if include.post.place != "" and include.post.place != include.post.title %}{{ include.post.place | escape }}, {% endif %}{% if include.post.city != "" and include.post.city != include.post.title and include.post.city != include.post.place %}{{ include.post.city | escape }}, {% endif %}

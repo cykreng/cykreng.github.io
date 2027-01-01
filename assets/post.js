@@ -93,7 +93,7 @@
   const quote = (v) => JSON.stringify(v).replace(/[\u007f-\u009f\u2028\u2029\ufeff\ufffe\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   const tidy = (s) => new TextDecoder().decode(new TextEncoder().encode(s.replace(/\r\n?/g, '\n'))).trim();
   function write(p) {
-    return ['---', 'title: ' + quote(p.place || p.city), 'date: ' + p.date, 'order: ' + quote(p.order), 'rev: ' + quote(p.rev),
+    return ['---', 'title: ' + quote(p.title), 'date: ' + p.date, 'order: ' + quote(p.order), 'rev: ' + quote(p.rev),
       'permalink: ' + quote('/photos/' + p.id + '/'), 'city: ' + quote(p.city), 'place: ' + quote(p.place), 'text: ' + quote(p.text),
       'alt: ' + quote(p.alt), 'shape: ' + quote(p.shape), 'focus: ' + p.focus, 'photos: ' + JSON.stringify(p.photos), '---', ''].join('\n');
   }
@@ -193,6 +193,8 @@
       return show('remove');
     }
     ['text', 'place', 'city', 'date'].forEach((k) => { $(k).value = post[k] || ''; });
+    // A title that came from the place or city stays blank here, so it follows if they change.
+    $('title').value = post.title === (post.place || post.city) ? '' : post.title;
     $('focus').value = post.focus; shape = SHAPES[post.shape] ? post.shape : 'squircle';
     photos = post.photos.map((path) => ({ path: path, src: RAW + path.replace(/\.jpg$/, '-s.jpg') }));
     $('submit').textContent = 'Save changes'; $('cancel').href = '/photos/' + id + '/';
@@ -228,23 +230,23 @@
 
   $('form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const v = { text: tidy($('text').value), place: tidy($('place').value), city: tidy($('city').value), date: $('date').value };
+    const v = { title: tidy($('title').value), text: tidy($('text').value), place: tidy($('place').value), city: tidy($('city').value), date: $('date').value };
     if (!photos.length) return fail($('error'), 'Add at least one photo first.');
     if (!v.city && !v.place) return fail($('error'), 'Add a city or a place name.');
     if (!/^\d{4}-\d\d-\d\d$/.test(v.date)) return fail($('error'), 'Pick a date.');
     run($('submit'), $('error'), async (progress) => {
       const stamp = String(Math.floor(Date.now() / 1000)).padStart(10, '0');
-      const name = (v.place || v.city).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 36).replace(/^-+|-+$/g, '') || 'photo';
+      const name = (v.title || v.place || v.city).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 36).replace(/^-+|-+$/g, '') || 'photo';
       // Kept on the form, so trying again after a hiccup cannot make a second post.
       const postId = id || (app.dataset.newId = app.dataset.newId || v.date + '-' + name + '-' + random(4));
       photos.forEach((p) => { if (!p.path && !p.newPath) p.newPath = '/assets/photos/' + postId + '/' + random(8) + '.jpg'; });
       const p = {
-        id: postId, city: v.city || v.place, place: v.city ? v.place : '', text: v.text, date: v.date, rev: stamp, shape: shape, focus: Number($('focus').value),
+        id: postId, title: v.title || v.place || v.city, city: v.city || v.place, place: v.city ? v.place : '', text: v.text, date: v.date, rev: stamp, shape: shape, focus: Number($('focus').value),
         order: v.date + '-' + (post && post.order ? post.order.split('-').pop() : stamp),
         alt: post && post.text === v.text ? post.alt : v.text || 'Photo from ' + (v.place || v.city),
         photos: photos.map((x) => x.path || x.newPath)
       };
-      await save(postId, write(p), photos, (post ? 'Edit' : 'Add') + ' photo post: ' + (p.place || p.city), progress);
+      await save(postId, write(p), photos, (post ? 'Edit' : 'Add') + ' photo post: ' + p.title, progress);
       localStorage.removeItem(DRAFT);
       watch((d) => d.querySelector('[data-id="' + postId + '"][data-rev="' + stamp + '"]'), post ? 'Your changes are saved.' : 'Posted.', '/photos/' + postId + '/');
     });
@@ -284,8 +286,8 @@
   });
 
   // Words survive if the phone closes the page. Photos have to be picked again.
-  function keepDraft() { if (mode === 'new') localStorage.setItem(DRAFT, JSON.stringify({ text: $('text').value, place: $('place').value, city: $('city').value })); }
-  ['text', 'place', 'city'].forEach((k) => $(k).addEventListener('input', keepDraft));
+  function keepDraft() { if (mode === 'new') localStorage.setItem(DRAFT, JSON.stringify({ title: $('title').value, text: $('text').value, place: $('place').value, city: $('city').value })); }
+  ['title', 'text', 'place', 'city'].forEach((k) => $(k).addEventListener('input', keepDraft));
   $('cancel').addEventListener('click', () => localStorage.removeItem(DRAFT));
   $('focus').addEventListener('input', paint);
 
@@ -318,7 +320,7 @@
   if (mode === 'new') {
     $('date').value = today();
     shape = Object.keys(SHAPES)[Math.floor(Math.random() * 10)];
-    try { const d = JSON.parse(localStorage.getItem(DRAFT) || '{}'); ['text', 'place', 'city'].forEach((k) => { $(k).value = d[k] || ''; }); } catch (e) { /* no draft */ }
+    try { const d = JSON.parse(localStorage.getItem(DRAFT) || '{}'); ['title', 'text', 'place', 'city'].forEach((k) => { $(k).value = d[k] || ''; }); } catch (e) { /* no draft */ }
   }
   start();
 })();

@@ -6,7 +6,7 @@ tone: tomato
 <article class="pad room">
 <div class="bar"><a class="btn" href="/#photos">Back to photos</a><span class="own"><a class="btn" href="/post/?edit={{ id }}">Edit</a><a class="btn" href="/post/?delete={{ id }}">Delete</a></span></div>
 <h1 class="title">{{ page.title | escape }}</h1>
-<p class="meta">{% if page.place != "" and page.city != page.place %}{{ page.city | escape }}, {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
+<p class="meta">{% include where.html post=page %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
 {% if page.text != "" %}<p class="lead">{{ page.text | escape | newline_to_br }}</p>{% endif %}
 <div class="photos">{% for u in page.photos %}<img src="{{ u }}" alt="{% if forloop.first %}{{ page.alt | escape }}{% else %}{{ page.title | escape }}, photo {{ forloop.index }}{% endif %}">{% endfor %}</div>
 {% include love.html key=id name=page.title big=true %}
