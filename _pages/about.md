@@ -9,4 +9,4 @@ I believe food is the universal language that is shared across all countries and
 
 I will be using this blog to document my journey growing growing as a person now post MBA, restaurant exploration, and everything else in between. 
 
-Find me elsewhere: [Twitter](https://twitter.com/cynthiakreng), [GitHub](https://github.com/cykreng), [Azure Podcast](https://azpodcast.com), [TEDx](https://www.youtube.com/watch?v=EMP2X2R9IRY&t=15s).
+Find me elsewhere: [LinkedIn](https://www.linkedin.com/in/cynthiakreng/), [Azure Podcast](https://azpodcast.com), [TEDx](https://www.youtube.com/watch?v=EMP2X2R9IRY&t=15s).
